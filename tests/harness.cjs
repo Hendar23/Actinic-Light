@@ -6,7 +6,7 @@ const source = name => fs.readFileSync(path.join(root, name), 'utf8');
 function loadData() {
   return vm.runInNewContext(source('data.js') + ';({shipHulls,equipment,quests,commodities,galaxy,newGameDefaults,interactions})');
 }
-function harness(saved = new Map()) {
+function harness(saved = new Map(), overrides = {}) {
   const alerts = [],
     elements = new Map();
   const context = new Proxy({}, {
@@ -67,7 +67,8 @@ function harness(saved = new Map()) {
     alert: text => alerts.push(text),
     location: {
       reload() {}
-    }
+    },
+    ...overrides
   });
   // Match the actual page's script order so missing globals are caught.
   for (const script of source('index.html').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
