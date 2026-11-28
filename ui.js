@@ -92,11 +92,9 @@ function updateTasksUI() {
 }
 function drawCachedImage(ctx, src, x, y, w, h, alpha) {
   if (!imageCache[src]) {
-    imageCache[src] = new Image();
-    imageCache[src].src = "assets/" + src;
-    imageCache[src].onload = () => {
-      if (activeTab === 'map') renderMap();
-    };
+    loadGameImage(src).then(() => {
+      if (currentSystem && activeTab === 'map') renderMap();
+    });
   }
   if (imageCache[src].complete && imageCache[src].naturalWidth > 0) {
     ctx.globalAlpha = alpha;

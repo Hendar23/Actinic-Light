@@ -594,7 +594,6 @@ function loadGame(useBackup = false) {
 }
 let toastTimeout;
 let xpToastTimeout;
-const imageCache = {};
 function getStationMarket(type) {
   const config = stationTypes[type];
   const market = {
