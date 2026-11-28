@@ -67,8 +67,8 @@
          <h1 class="text-6xl font-bold uppercase tracking-widest text-center border-b-4 border-black pb-4 mb-4">ACTINIC<br>LIGHT</h1>
          <h2 class="text-3xl font-bold uppercase tracking-widest text-center text-gray-500 mb-12">BETA</h2>
          <div class="w-full max-w-sm space-y-4">
-            <button class="btn !text-2xl !py-6" onclick="startNewGame()">NEW</button>
-            <button id="btn-load-game" class="btn !text-2xl !py-6" onclick="loadGame()" disabled>CONTINUE</button>
+            <button class="btn !text-2xl !py-6" onclick="beginNewGame()">NEW</button>
+            <button id="btn-load-game" class="btn !text-2xl !py-6" onclick="beginLoadGame()" disabled>CONTINUE</button>
             <button class="btn !text-2xl !py-6" onclick="showHelpScreen()">HELP</button>
          </div>
       </div>
@@ -220,11 +220,19 @@
          </div>
       </div>
 
+      <div id="loading-screen" class="fixed inset-0 bg-white z-[250] hidden flex-col items-center justify-center p-8" role="status" aria-live="polite" aria-busy="true">
+         <h2 class="text-4xl font-bold uppercase mb-6">Loading</h2>
+         <progress id="loading-progress" class="w-full max-w-sm h-6 accent-black" max="100" value="0" aria-label="Loading artwork"></progress>
+         <p id="loading-status" class="text-lg font-bold uppercase mt-4">Loading artwork 0%</p>
+      </div>
+
+      <script src="image-loader.js"></script>
       <script src="game-rules.js"></script>
       <script src="save-store.js"></script>
       <script src="app.js"></script>
       <script src="ui.js"></script>
       <script>checkExistingSave();</script>
+      <script>preloadGameArtwork();</script>
 
       <div id="stat-modal" class="fixed inset-0 bg-white/90 z-[150] hidden flex-col justify-center items-center p-4 cursor-pointer" onclick="closeStatModal()">
          <div class="bg-gray-50 border-4 border-black p-6 max-w-sm w-full shadow-2xl">
@@ -278,7 +286,7 @@
          <div class="bg-gray-50 border-4 border-black p-6 max-w-sm w-full shadow-2xl">
             <p class="text-lg text-center mb-6 mt-4">Are you sure you want to start a New Game?<br><br>Your existing save file will be <strong>overwritten</strong>.</p>
             <div class="space-y-4">
-               <button class="btn !bg-red-100 !border-red-600 !text-red-800" onclick="startNewGame(true)">YES, OVERWRITE SAVE</button>
+               <button class="btn !bg-red-100 !border-red-600 !text-red-800" onclick="beginNewGame(true)">YES, OVERWRITE SAVE</button>
                <button class="btn !bg-gray-300" onclick="closeNewGameModal()">CANCEL</button>
             </div>
          </div>
