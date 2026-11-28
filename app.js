@@ -229,7 +229,6 @@ function generateNPCs() {
 function checkExistingSave() {
   try {
     document.getElementById('btn-load-game').disabled = !saveStore.hasSave();
-    document.getElementById('btn-recover-save').classList.toggle('hidden', !saveStore.hasBackup());
   } catch (error) {
     console.error('Save storage is unavailable.', error);
   }
@@ -532,7 +531,7 @@ function loadGame(useBackup = false) {
     data = saveStore.read(useBackup);
   } catch (error) {
     console.error('Could not read saved game.', error);
-    alert('This save could not be loaded. It has been preserved. You can try Recover Previous Save if a backup is available.');
+    alert('This save could not be loaded. It has been preserved.');
     checkExistingSave();
     return;
   }
